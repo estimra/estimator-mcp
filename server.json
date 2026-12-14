@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.estimra/estimator",
+  "title": "Estimator (Estimra / Wycenko)",
+  "description": "Construction cost estimates: free totals, checks and client quotes; start a paid AI estimate.",
+  "version": "1.0.0",
+  "websiteUrl": "https://estimra.com/mcp-server/",
+  "repository": {
+    "url": "https://github.com/estimra/estimator-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://estimra.com/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://estimra.com/mcp"
+    }
+  ]
+}
