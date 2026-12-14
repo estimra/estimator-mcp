@@ -50,6 +50,35 @@ under the site's normal free-preview limits.
 - "What should a plumbing estimate for a bathroom remodel cover?"
 - "Make a full estimate for retiling a 5x8 ft bathroom from this description." (uses `start_estimate`, paid per estimate)
 
+## Worked example
+
+A real `compute_estimate` call on production (2026-12-14). Input:
+
+```json
+{
+  "lang": "en",
+  "parameters": { "labour_rate_minor": 6500, "material_markup_pct": 15, "tax_mode": "on_total", "tax_rate_pct": 6 },
+  "lines": [
+    { "item": "Porcelain floor tile, supply and install", "unit": "sq ft", "qty": 44,
+      "material_unit_cost_minor": 320, "labour_hours_per_unit": 0.3 }
+  ]
+}
+```
+
+Output, shortened (money in cents):
+
+| Field | Value | How it adds up |
+|---|---|---|
+| `lines[0].material_minor` | 16192 | 44 sq ft x $3.20 x 1.15 markup = $161.92 |
+| `lines[0].labour_minor` | 85800 | 44 x 0.3 h x $65.00 = $858.00 |
+| `totals.net_minor` | 101992 | $1,019.92 |
+| `totals.tax_minor` | 6120 | 6% on the total = $61.20 |
+| `totals.gross_minor` | 108112 | $1,081.12 |
+| `lines[0].client_unit_price_minor` | 2318 | $23.18 per sq ft in the client quote |
+| `range_minor` | 86693 to 127490 | $866.93 to $1,274.90 |
+
+The tile price, hours and rates in this example are made-up inputs, not market data. The server only did the arithmetic.
+
 ## Pricing
 
 Pay per estimate, no subscription. Free preview first. Contractor estimate $15 (59 zł), with any PDF $20 (79 zł),
